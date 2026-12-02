@@ -1,6 +1,7 @@
 import { DocsLayout } from "fumadocs-ui/layouts/docs";
 import { source } from "@/lib/source";
 import { RootProvider } from "fumadocs-ui/provider/next";
+import { PRO_PUBLISHED } from "../../../../../catalog/publication.mjs";
 import "./docs.css";
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -22,6 +23,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         }}
         links={[
           { text: "Browse components", url: "/components/" },
+          ...(PRO_PUBLISHED ? [{ text: "Pro templates", url: "/templates/" }] : []),
         ]}
         themeSwitch={{ enabled: true }}
       >
