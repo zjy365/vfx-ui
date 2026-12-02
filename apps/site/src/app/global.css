@@ -473,7 +473,8 @@ button {
 .copy-button {
   border: 1px solid var(--line);
   border-radius: 6px;
-  background: white;
+  background: var(--exhibit-surface, var(--surface));
+  color: var(--exhibit-ink, var(--ink));
   padding: 6px 12px;
   font-size: 12px;
   min-height: 34px;
@@ -2398,6 +2399,55 @@ html.dark .preview-back {
   line-height: 1.6;
 }
 .topic-links a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.topic-links span {
+  color: var(--exhibit-muted, var(--muted));
+}
+.pro-bridge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-block: 1.5rem 0;
+  padding: 14px 18px;
+  border: 1px solid var(--exhibit-line, var(--line));
+  border-radius: 10px;
+  background: var(--exhibit-surface, var(--surface));
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.pro-bridge-copy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--exhibit-muted, var(--muted));
+}
+.pro-bridge-copy strong {
+  color: var(--exhibit-ink, var(--ink));
+  font-weight: 600;
+}
+.pro-bridge-badge {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--exhibit-line, var(--line));
+  color: var(--exhibit-ink, var(--ink));
+  font: 600 10px/16px var(--font-mono);
+  letter-spacing: 0.06em;
+}
+.pro-bridge-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+.pro-bridge-actions a {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }

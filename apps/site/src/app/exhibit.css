@@ -27,6 +27,9 @@ html.dark {
   --ink: var(--exhibit-ink);
   --muted: var(--exhibit-muted);
   --line: var(--exhibit-line);
+  --surface: var(--exhibit-surface);
+  color-scheme: dark;
+  scrollbar-color: #4b5260 var(--exhibit-canvas);
 }
 ::selection {
   background: #b9d5fc;
@@ -316,6 +319,22 @@ textarea {
   height: 100%;
   object-fit: cover;
 }
+.exhibit-pro-section {
+  padding-top: 52px;
+  border-top: 1px solid var(--line);
+}
+.exhibit-section-lead {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 24px;
+}
+.exhibit-template-pick .exhibit-pick-image {
+  border: 1px solid var(--line);
+}
+.exhibit-template-pick .exhibit-pick-image img {
+  object-position: top;
+}
 .exhibit-source {
   padding-block: 52px;
   border-top: 1px solid var(--line);
@@ -334,8 +353,13 @@ textarea {
   background: #17191c;
   color: #f6f7f9;
   padding: 24px 28px;
+  border: 1px solid #2b2f37;
   border-radius: 14px;
   min-width: 0;
+}
+html.dark .exhibit-terminal {
+  background: var(--exhibit-surface);
+  border-color: var(--exhibit-line);
 }
 .exhibit-terminal > div {
   display: flex;

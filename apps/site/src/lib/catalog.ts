@@ -69,10 +69,34 @@ export function templateById(id: string) {
   return templates.find((item) => item.id === id);
 }
 export const siteUrl = "https://vfx-ui.com";
+export const defaultAccountUrl = "https://account.vfx-ui.com";
 export const accountUrl = PRO_PUBLISHED ? (
   process.env.NEXT_PUBLIC_ACCOUNT_URL ||
-  (process.env.NODE_ENV === "development" ? "http://localhost:3200" : "")
+  (process.env.NODE_ENV === "development" ? "http://localhost:3200" : defaultAccountUrl)
 ).replace(
   /\/+$/,
   "",
 ) : "";
+
+export function proUrl(path: string, placement: string, content?: string) {
+  if (!accountUrl) return "";
+  const url = new URL(path, accountUrl + "/");
+  url.searchParams.set("utm_source", "vfx-ui.com");
+  url.searchParams.set("utm_medium", placement);
+  url.searchParams.set("utm_campaign", "free-to-pro");
+  if (content) url.searchParams.set("utm_content", content);
+  return url.toString();
+}
+
+export const templateComponents: Record<string, readonly string[]> = {
+  marketing: ["hero-chroma-full"],
+  playful: ["hero-contour"],
+  saas: ["hero-fluid"],
+  startup: ["hero-eclipse"],
+};
+
+export function templatesUsingComponent(componentId: string) {
+  return templates.filter((template) =>
+    templateComponents[template.id]?.includes(componentId),
+  );
+}

@@ -3,7 +3,7 @@ import { Shell } from "@/components/shell";
 import { ProOffer } from "@/components/pro-offer";
 import { TemplateCard } from "@/components/template-preview";
 import { ProProductSelector } from "@/components/pro-product-selector";
-import { accountUrl, templates, product } from "@/lib/catalog";
+import { accountUrl, product, proUrl, templates } from "@/lib/catalog";
 import styles from "@/components/pro-storefront.module.css";
 import { notFound } from "next/navigation";
 import { PRO_PUBLISHED } from "../../../../../catalog/publication.mjs";
@@ -42,7 +42,7 @@ export default function Templates() {
                 workspace.
               </p>
               {accountUrl && (
-                <a href={`${accountUrl}/purchases`}>
+                <a href={proUrl("/purchases", "templates-intro")}>
                   Your account & downloads{" "}
                   <ArrowRight size={15} aria-hidden="true" />
                 </a>
@@ -103,7 +103,7 @@ export default function Templates() {
             {[
               [
                 "What happens after I choose Pro Lifetime?",
-                "Sign in with your email or an available social provider, review your Pro Lifetime license and complete checkout when it is ready. Confirmed purchases and available versioned source downloads appear in your account.",
+                "Sign in with a one-time email verification code, review your Pro Lifetime license and complete checkout. Confirmed purchases and versioned project source downloads unlock immediately in your account.",
               ],
               [
                 "Can I use these for client work?",

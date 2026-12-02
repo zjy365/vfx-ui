@@ -2,7 +2,8 @@ import Link from "next/link";
 import { ArrowRight, Github } from "lucide-react";
 import { ThemeToggle } from "./theme-provider";
 import { HeaderNavigation, MobileNavigation } from "./header-navigation";
-import { accountUrl } from "@/lib/catalog";
+import { accountUrl, proUrl } from "@/lib/catalog";
+import { PRO_PUBLISHED } from "../../../../catalog/publication.mjs";
 import styles from "./site-header.module.css";
 function Mark() {
   return (
@@ -32,7 +33,7 @@ export function Header() {
           {accountUrl && (
             <a
               className={styles.accountLink}
-              href={`${accountUrl}/sign-in?next=%2Fpurchases`}
+              href={proUrl("/sign-in?next=%2Fpurchases", "header-signin")}
               data-rybbit-event="sign_in_click"
             >
               Sign in
@@ -60,7 +61,9 @@ export function Header() {
         <div className={styles.mobileTheme}>
           <ThemeToggle />
         </div>
-        <MobileNavigation accountUrl={accountUrl} />
+        <MobileNavigation
+          signInHref={proUrl("/sign-in?next=%2Fpurchases", "mobile-signin")}
+        />
       </div>
     </header>
   );
@@ -76,6 +79,7 @@ export function Footer() {
         <span>Made for a more expressive web.</span>
       </div>
       <nav aria-label="Footer navigation">
+        {PRO_PUBLISHED && <Link href="/templates/">Pro templates</Link>}
         <a href="https://github.com/zjy365/vfx-ui" data-rybbit-event="github_click">GitHub</a>
         <Link href="/docs/">Documentation</Link>
         <Link href="/blog/">Articles</Link>
@@ -85,7 +89,15 @@ export function Footer() {
       </nav>
       <p>
         © {new Date().getFullYear()} VFX UI{" "}
-        <Link href="/docs/license/">Free components · MIT</Link>
+        <span>
+          <Link href="/docs/license/">Free components · MIT</Link>
+          {PRO_PUBLISHED && (
+            <>
+              {" · "}
+              <Link href="/docs/pro-license/">Pro license</Link>
+            </>
+          )}
+        </span>
       </p>
     </footer>
   );

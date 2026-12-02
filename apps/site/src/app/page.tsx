@@ -3,7 +3,8 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 import { Shell } from "@/components/shell";
 import { LiveExhibit } from "@/components/live-exhibit";
 import { CopyButton } from "@/components/copy-button";
-import { components } from "@/lib/catalog";
+import { components, product, templates } from "@/lib/catalog";
+import { PRO_PUBLISHED } from "../../../../catalog/publication.mjs";
 import { StructuredData } from "@/components/structured-data";
 import { homeTitle, homeDescription, pageMetadata, siteOrigin } from "@/lib/seo";
 
@@ -11,6 +12,9 @@ export const metadata = pageMetadata({ title: homeTitle, description: homeDescri
 
 export default function Home() {
   const pick = (id: string) => components.find((item) => item.id === id)!;
+  const featuredTemplates = ["saas", "agency", "signal"]
+    .map((id) => templates.find((item) => item.id === id))
+    .filter((item): item is (typeof templates)[number] => Boolean(item));
   const command =
     "npx shadcn@latest add https://vfx-ui.com/r/fluid-gradient.json";
   return (
@@ -116,6 +120,55 @@ export default function Home() {
             ))}
           </div>
         </section>
+        {PRO_PUBLISHED && featuredTemplates.length > 0 && (
+          <section
+            className="exhibit-selection exhibit-pro-section exhibit-width"
+            aria-labelledby="pro-templates-title"
+          >
+            <div className="exhibit-section-heading">
+              <div>
+                <h2 id="pro-templates-title">
+                  Complete Next.js apps. Ready to ship.
+                </h2>
+                <p className="exhibit-section-lead">
+                  {templates.length} full-stack templates with Better Auth,
+                  PostgreSQL and Drizzle — ${product.price} USD once, lifetime
+                  updates.
+                </p>
+              </div>
+              <Link className="exhibit-link" href="/templates/">
+                Explore all {templates.length} Pro templates{" "}
+                <ArrowRight size={16} />
+              </Link>
+            </div>
+            <div className="exhibit-picks">
+              {featuredTemplates.map((item) => (
+                <Link
+                  key={item.id}
+                  href={`/templates/${item.id}/`}
+                  className="exhibit-pick exhibit-template-pick"
+                >
+                  <div className="exhibit-pick-image">
+                    <img
+                      src={item.thumbnail}
+                      alt={`${item.brand} ${item.title} Next.js template preview`}
+                      width={1440}
+                      height={1000}
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="exhibit-caption">
+                    <span>{item.brand}</span>
+                    <span>
+                      {item.title} · Pro
+                      <ArrowRight size={13} />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
         <section
           className="exhibit-source exhibit-width"
           aria-labelledby="source-title"

@@ -16,7 +16,7 @@ export function TemplatePreview({ template }: { template: Template }) {
         className={styles.previewImage}
       />
       <figcaption>
-        Homepage preview · Application demo in preparation
+        Homepage preview · Full Next.js + PostgreSQL project source
       </figcaption>
     </figure>
   );

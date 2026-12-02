@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { CatalogComponent, Template } from "./catalog";
+import { componentSeo } from "./component-seo";
 
 export const siteOrigin = "https://vfx-ui.com";
 export const homeTitle = "Free React Components & Animated Backgrounds";
@@ -82,9 +83,56 @@ export const categoryContent: Record<string, { title: string; description: strin
   },
 };
 
-export function componentTitle(item: Pick<CatalogComponent, "title" | "category">) {
-  return `${item.title} — React ${categoryContent[item.category]?.descriptor || "Component"}`;
+export function componentTitle(item: Pick<CatalogComponent, "id" | "title" | "category">) {
+  return componentSeo[item.id]?.title || `${item.title} — React ${categoryContent[item.category]?.descriptor || "Component"}`;
 }
+
+export function componentDescription(item: Pick<CatalogComponent, "id" | "description">) {
+  return componentSeo[item.id]?.description || item.description;
+}
+
+export function componentHeading(item: Pick<CatalogComponent, "id" | "title" | "category">) {
+  return componentSeo[item.id]?.h1 || componentTitle(item);
+}
+
+export function componentSubtitle(item: Pick<CatalogComponent, "id" | "description">) {
+  return componentSeo[item.id]?.subtitle || componentDescription(item);
+}
+
+export function componentRelatedIds(id: string): readonly string[] {
+  return componentSeo[id]?.related || [];
+}
+
+export const categoryGuides: Record<string, readonly { label: string; href: string }[]> = {
+  Heroes: [
+    { label: "12 React hero examples", href: "/blog/animated-hero-sections/" },
+    { label: "Animated backgrounds", href: "/backgrounds/" },
+  ],
+  Backgrounds: [
+    { label: "WebGPU installation & fallbacks", href: "/blog/webgpu-backgrounds/" },
+    { label: "React hero sections", href: "/heroes/" },
+  ],
+  Glass: [
+    { label: "WebGPU installation & fallbacks", href: "/blog/webgpu-backgrounds/" },
+    { label: "Interactive cards", href: "/interactions/" },
+  ],
+  Interactions: [
+    { label: "Animated text effects", href: "/text/" },
+    { label: "React glass effects", href: "/glass/" },
+  ],
+  Text: [
+    { label: "Interactive hover effects", href: "/interactions/" },
+    { label: "React hero sections", href: "/heroes/" },
+  ],
+  Footers: [
+    { label: "React hero sections", href: "/heroes/" },
+    { label: "Landing page blocks", href: "/blocks/" },
+  ],
+  Blocks: [
+    { label: "React hero sections", href: "/heroes/" },
+    { label: "React footer components", href: "/footers/" },
+  ],
+};
 
 const templateTopics: Record<string, string> = {
   agency: "Next.js Agency Template",

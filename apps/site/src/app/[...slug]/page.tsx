@@ -3,9 +3,10 @@ import Link from "next/link";
 import { Header, Footer } from "@/components/shell";
 import { ComponentDetail } from "@/components/component-detail";
 import { Catalog } from "@/components/catalog";
-import { components, categories } from "@/lib/catalog";
+import { components, categories, componentById, templatesUsingComponent, type CatalogComponent } from "@/lib/catalog";
+import { PRO_PUBLISHED } from "../../../../../catalog/publication.mjs";
 import { StructuredData } from "@/components/structured-data";
-import { breadcrumbs, canonicalUrl, categoryContent, collectionData, componentTitle, pageMetadata, routeSegment as segment, siteOrigin } from "@/lib/seo";
+import { breadcrumbs, canonicalUrl, categoryContent, categoryGuides, collectionData, componentDescription, componentHeading, componentRelatedIds, componentSubtitle, componentTitle, pageMetadata, routeSegment as segment, siteOrigin } from "@/lib/seo";
 const tags = [...new Set(components.flatMap((x) => x.tags))];
 function selection(path: string) {
   for (const item of components) {
@@ -37,7 +38,7 @@ export async function generateMetadata({
   const selected = selection("/" + slug.join("/"));
   if (selected) return pageMetadata({
     title: componentTitle(selected.item),
-    description: selected.item.description,
+    description: componentDescription(selected.item),
     // Presets share a component's search intent and consolidate to its main page.
     path: selected.item.path,
     image: selected.item.thumbnail,
@@ -71,6 +72,17 @@ export default async function Page({
       ? tags.find((x) => segment(x) === slug[2])
       : undefined;
   if (!selected && !category && !tag) notFound();
+  const related = selected
+    ? componentRelatedIds(selected.item.id)
+        .map((id) => componentById(id))
+        .filter((entry): entry is CatalogComponent => Boolean(entry?.visible))
+    : [];
+  const primaryGuide = selected
+    ? categoryGuides[selected.item.category]?.find((guide) => guide.href.startsWith("/blog/"))
+    : undefined;
+  const usedInTemplates = selected && PRO_PUBLISHED
+    ? templatesUsingComponent(selected.item.id)
+    : [];
   return (
     <>
       <Header />
@@ -85,10 +97,23 @@ export default async function Page({
               ]),
               {
                 "@context": "https://schema.org", "@type": "SoftwareSourceCode",
-                name: componentTitle(selected.item), description: selected.item.description,
+                name: componentHeading(selected.item), description: componentDescription(selected.item),
                 url: canonicalUrl(selected.item.path), image: new URL(selected.item.thumbnail, siteOrigin).href,
-                programmingLanguage: selected.item.runtime === "webgpu" ? ["TypeScript", "WGSL"] : ["TypeScript"],
-                codeSampleType: "full", license: "https://opensource.org/license/mit",
+                programmingLanguage: selected.item.runtime === "webgpu"
+                  ? ["TypeScript", "WGSL"]
+                  : selected.item.id === "astra-field"
+                    ? ["TypeScript", "GLSL"]
+                    : ["TypeScript"],
+                codeSampleType: "full",
+                codeRepository: "https://github.com/zjy365/vfx-ui",
+                runtimePlatform: "React",
+                license: "https://opensource.org/license/mit",
+                author: { "@type": "Organization", name: "VFX UI", url: siteOrigin + "/" },
+                isPartOf: {
+                  "@type": "CollectionPage",
+                  name: categoryContent[selected.item.category]?.title || selected.item.category,
+                  url: canonicalUrl(`/${segment(selected.item.category)}/`),
+                },
               },
             ]} />
             <p className="eyebrow breadcrumb">
@@ -102,13 +127,56 @@ export default async function Page({
               key={selected.item.id + ":" + (selected.variant?.id || "default")}
               item={selected.item}
               variantId={selected.variant?.id}
-              heading={componentTitle(selected.item)}
+              heading={componentHeading(selected.item)}
+              subtitle={componentSubtitle(selected.item)}
             />
+            {PRO_PUBLISHED && (
+              <aside className="pro-bridge" aria-label="VFX UI Pro templates">
+                <div className="pro-bridge-copy">
+                  <span className="pro-bridge-badge">PRO</span>
+                  {usedInTemplates.length > 0 ? (
+                    <p>
+                      Used in <strong>{usedInTemplates[0].brand}</strong> — full
+                      Next.js {usedInTemplates[0].title.toLowerCase()} template
+                      with Better Auth and PostgreSQL.
+                    </p>
+                  ) : (
+                    <p>
+                      Building a full site? Explore 6 Next.js Pro templates with
+                      Better Auth, PostgreSQL and Drizzle.
+                    </p>
+                  )}
+                </div>
+                <div className="pro-bridge-actions">
+                  {usedInTemplates.length > 0 && (
+                    <Link href={`/templates/${usedInTemplates[0].id}/`}>
+                      View {usedInTemplates[0].brand} template →
+                    </Link>
+                  )}
+                  <Link href="/templates/">
+                    {usedInTemplates.length > 0
+                      ? "All 6 templates"
+                      : "Explore Pro templates →"}
+                  </Link>
+                </div>
+              </aside>
+            )}
             <nav className="topic-links" aria-label="Component guides">
               <Link href="/docs/installation/">Install in React or Next.js</Link>
               <Link href="/docs/accessibility/">Browser support and accessibility</Link>
               <Link href={`/${segment(selected.item.category)}/`}>More {selected.item.category.toLowerCase()}</Link>
+              {primaryGuide && <Link href={primaryGuide.href}>{primaryGuide.label}</Link>}
             </nav>
+            {related.length > 0 && (
+              <nav className="topic-links" aria-label="Related components">
+                <span>Related:</span>
+                {related.map((entry) => (
+                  <Link key={entry.id} href={`${entry.path}/`}>
+                    {entry.title}
+                  </Link>
+                ))}
+              </nav>
+            )}
           </main>
         </div>
       ) : (
@@ -125,6 +193,9 @@ export default async function Page({
               <Link href="/components/">All React components</Link>
               <Link href="/docs/installation/">Installation guide</Link>
               <Link href="/docs/accessibility/">Compatibility and accessibility</Link>
+              {category && categoryGuides[category]?.map((guide) => (
+                <Link key={guide.href} href={guide.href}>{guide.label}</Link>
+              ))}
             </nav>
           </div>
           <Catalog

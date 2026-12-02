@@ -9,7 +9,7 @@ import { PRO_PUBLISHED } from "../catalog/publication.mjs";
 const root = fileURLToPath(new URL("..", import.meta.url));
 if (process.argv.length > 2) throw new Error("Usage: pnpm release:free (prepares local files only; accepts no flags)");
 process.chdir(root);
-const accountOrigin = PRO_PUBLISHED ? (process.env.NEXT_PUBLIC_ACCOUNT_URL || "").replace(/\/+$/, "") : "";
+const accountOrigin = PRO_PUBLISHED ? (process.env.NEXT_PUBLIC_ACCOUNT_URL || "https://account.vfx-ui.com").replace(/\/+$/, "") : "";
 if (accountOrigin && accountOrigin !== "https://account.vfx-ui.com") {
   throw new Error("Release builds accept only the production account origin, or no account link.");
 }

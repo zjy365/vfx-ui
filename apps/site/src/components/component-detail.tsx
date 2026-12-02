@@ -80,11 +80,13 @@ export function ComponentDetail({
   variantId,
   fullscreen = false,
   heading,
+  subtitle,
 }: {
   item: CatalogComponent;
   variantId?: string;
   fullscreen?: boolean;
   heading?: string;
+  subtitle?: string;
 }) {
   const initialVariant = item.variants?.find(
     (variant) => variant.id === variantId,
@@ -104,7 +106,7 @@ export function ComponentDetail({
   );
   const [props, setProps] = useState<Record<string, unknown>>(initialProps);
   const [preset, setPreset] = useState(variantId || "");
-  const [previewScheme, setPreviewScheme] = useState("light");
+  const [previewScheme, setPreviewScheme] = useState("dark");
   const hasSchemeControl = Boolean(item.controls?.some(control => control.key === "scheme"));
   const scheme = hasSchemeControl && (props.scheme === "light" || props.scheme === "dark")
     ? props.scheme : previewScheme;
@@ -247,7 +249,7 @@ export function ComponentDetail({
             key={reload}
             ref={iframe}
             title={item.title + " live preview"}
-            src={`/preview-runtime/index.html?component=${encodeURIComponent(item.id)}&scheme=light${item.category === "Backgrounds" ? "&presentation=exhibit" : ""}${naturalPreview ? "&resize=content" : ""}`}
+            src={`/preview-runtime/index.html?component=${encodeURIComponent(item.id)}&scheme=dark${item.category === "Backgrounds" ? "&presentation=exhibit" : ""}${naturalPreview ? "&resize=content" : ""}`}
             sandbox="allow-scripts allow-same-origin"
             onLoad={send}
           />
@@ -312,7 +314,7 @@ export function ComponentDetail({
       <div className="dw-heading">
         <div>
           <h1>{heading || item.title}</h1>
-          <p>{initialVariant?.description || item.description}</p>
+          <p>{initialVariant?.description || subtitle || item.description}</p>
         </div>
         <div className="dw-heading-actions">
           <a href={sourceUrl} className="dw-source">

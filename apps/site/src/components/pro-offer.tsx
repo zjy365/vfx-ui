@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { accountUrl, product, templates, type Template } from "@/lib/catalog";
+import { accountUrl, product, proUrl, templates, type Template } from "@/lib/catalog";
 import { canPurchase } from "./pro-storefront";
 import styles from "./pro-storefront.module.css";
 
@@ -20,7 +20,7 @@ export function ProOffer({ template }: { template?: Template }) {
       {accountUrl ? (
         <a
           className={styles.selectorCta}
-          href={`${accountUrl}/buy/${product.id}`}
+          href={proUrl(`/buy/${product.id}`, "template-offer", template.id)}
           data-rybbit-event="pro_buy_click"
         >
           Get Pro Lifetime · ${product.price}
@@ -59,7 +59,7 @@ export function ProOffer({ template }: { template?: Template }) {
       </p>
       <div className={styles.offerLinks}>
         {accountUrl && (
-          <a href={`${accountUrl}/purchases`}>
+          <a href={proUrl("/purchases", "template-purchases", template.id)}>
             My purchases & downloads
             <ArrowRight size={14} aria-hidden="true" />
           </a>
@@ -102,7 +102,7 @@ function CollectionPricing() {
             <ArrowRight size={15} aria-hidden="true" />
           </Link>
           {accountUrl && (
-            <a href={`${accountUrl}/purchases`} className={styles.inlineLink}>
+            <a href={proUrl("/purchases", "templates-purchases")} className={styles.inlineLink}>
               My purchases & downloads
               <ArrowRight size={15} aria-hidden="true" />
             </a>
@@ -124,7 +124,7 @@ function CollectionPricing() {
             </ul>
             {accountUrl ? (
               <a
-                href={`${accountUrl}/buy/${product.id}`}
+                href={proUrl(`/buy/${product.id}`, "templates-pricing")}
                 className={styles.selectorCta}
                 data-rybbit-event="pro_buy_click"
               >

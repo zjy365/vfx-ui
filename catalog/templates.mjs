@@ -7,7 +7,7 @@ export const PRODUCT = Object.freeze({
   currency: "USD",
   billing: "one-time",
   updates: "lifetime",
-  status: "rebuilding",
+  status: "available",
   templateIds: ["agency", "marketing", "playful", "saas", "startup", "signal"],
 });
 
@@ -43,10 +43,10 @@ export const TEMPLATES = [
     category: "User research",
     headline: "User research that feels like play.",
     description:
-      "A Next.js user-research product with expressive research cards, pricing and an MDX journal. Account and research workspace modules are being integrated.",
+      "A Next.js user-research website with expressive research cards, pricing, an MDX journal and a private research workspace powered by Better Auth, PostgreSQL and Drizzle.",
     accent: "#E2EC79",
     background: "#FFFFFF",
-    pages: ["Home", "Pricing", "MDX journal", "Sign up", "Research workspace (in progress)"],
+    pages: ["Home", "Pricing", "MDX journal", "Account", "Research workspace"],
   },
   {
     id: "saas",
@@ -55,10 +55,10 @@ export const TEMPLATES = [
     category: "AI products",
     headline: "Every generative model. One calm canvas.",
     description:
-      "A Next.js AI product foundation with pricing, an MDX journal and account pages. A persistent project workspace is being integrated; model execution is not included.",
+      "A Next.js AI product website with pricing, an MDX journal, Better Auth accounts and a persistent PostgreSQL and Drizzle prompt workspace; model execution is not included.",
     accent: "#EDD49E",
     background: "#17191C",
-    pages: ["Home", "Pricing", "MDX journal", "Contact", "Login & sign up", "Project workspace (in progress)"],
+    pages: ["Home", "Pricing", "MDX journal", "Contact", "Account", "Prompt workspace"],
   },
   {
     id: "startup",
@@ -89,7 +89,7 @@ export const TEMPLATES = [
     ...template,
     tier: "pro",
     kind: "template",
-    status: "rebuilding",
+    status: "available",
     productId: `vfx-pro-template-${template.id}`,
     collectionId: PRODUCT.id,
     price: PRODUCT.templatePrice,

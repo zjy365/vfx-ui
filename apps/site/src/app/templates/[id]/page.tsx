@@ -5,7 +5,7 @@ import { Shell } from "@/components/shell";
 import { TemplateCard, TemplatePreview } from "@/components/template-preview";
 import { ProOffer } from "@/components/pro-offer";
 import { templateSummary } from "@/components/pro-storefront";
-import { templates, deferredTemplateIds } from "@/lib/catalog";
+import { componentById, deferredTemplateIds, templateComponents, templates, type CatalogComponent } from "@/lib/catalog";
 import { PRO_PUBLISHED } from "../../../../../../catalog/publication.mjs";
 import styles from "@/components/pro-storefront.module.css";
 import { StructuredData } from "@/components/structured-data";
@@ -39,6 +39,9 @@ export default async function Template({
   const related = templates
     .filter((template) => template.id !== id)
     .slice(0, 2);
+  const usedComponents = (templateComponents[item.id] ?? [])
+    .map((componentId) => componentById(componentId))
+    .filter((entry): entry is CatalogComponent => Boolean(entry?.visible));
   return (
     <Shell>
       <main id="main" className={`${styles.page} ${styles.width}`}>
@@ -80,6 +83,16 @@ export default async function Template({
                 </li>
               ))}
             </ul>
+            {usedComponents.length > 0 && (
+              <nav className="topic-links" aria-label="Included free components">
+                <span>Built with free VFX UI components:</span>
+                {usedComponents.map((component) => (
+                  <Link key={component.id} href={`${component.path}/`}>
+                    {component.title}
+                  </Link>
+                ))}
+              </nav>
+            )}
           </section>
           <section aria-labelledby="setup-title">
             <h2 id="setup-title">Make it your own.</h2>

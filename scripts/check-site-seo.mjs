@@ -17,10 +17,12 @@ xml.window.close();
 assert(urls.length > 100, "The sitemap must contain the full catalog and docs");
 assert.equal(new Set(urls).size, urls.length, "Duplicate sitemap URLs");
 const routes = new Set(urls.map(url => new URL(url).pathname));
+const catalog = JSON.parse(await readFile(resolve(root, "catalog/generated.json"), "utf8"));
+const componentPaths = new Set(catalog.components.filter(item => item.visible).map(item => item.path.replace(/\/$/, "") + "/"));
 const graph = new Map();
 const titles = new Set();
 const descriptions = new Set();
-const expectedAccountOrigin = PRO_PUBLISHED ? (process.env.NEXT_PUBLIC_ACCOUNT_URL || "").replace(/\/+$/, "") : "";
+const expectedAccountOrigin = PRO_PUBLISHED ? (process.env.NEXT_PUBLIC_ACCOUNT_URL || "https://account.vfx-ui.com").replace(/\/+$/, "") : "";
 let accountLinks = 0;
 const meta = (document, key) => document.querySelector(`meta[name="${key}"], meta[property="${key}"]`)?.getAttribute("content");
 
@@ -70,13 +72,24 @@ for (const url of urls) {
   if (path !== "/privacy/" && path !== "/terms/") {
     const scripts = [...document.querySelectorAll('script[type="application/ld+json"]')];
     assert(scripts.length, prefix + "missing structured data");
+    const entities = [];
     for (const script of scripts) {
       const data = JSON.parse(script.textContent);
       for (const entity of Array.isArray(data) ? data : [data]) {
         assert(entity["@context"] && entity["@type"], prefix + "invalid schema entity");
         // These pages expose source and previews; checkout remains unavailable.
         assert(!entity.offers && !entity.aggregateRating, prefix + "unsupported commercial claims");
+        entities.push(entity);
       }
+    }
+    if (componentPaths.has(path)) {
+      assert(title.length <= 60, prefix + `component title exceeds 60 chars (${title.length})`);
+      assert(description.length >= 135 && description.length <= 160, prefix + `component description out of 135-160 chars (${description.length})`);
+      const sourceEntity = entities.find(entity => entity["@type"] === "SoftwareSourceCode");
+      assert(sourceEntity, prefix + "missing SoftwareSourceCode JSON-LD");
+      assert.equal(sourceEntity.description, description, prefix + "SoftwareSourceCode description differs from meta description");
+      assert.equal(sourceEntity.name, document.querySelector("h1").textContent.trim(), prefix + "SoftwareSourceCode name differs from H1");
+      assert(document.querySelectorAll('nav[aria-label="Related components"] a[href]').length >= 3, prefix + "missing related component links");
     }
   }
   const links = [...document.querySelectorAll("a[href]")].map(a => new URL(a.getAttribute("href"), url))
@@ -123,7 +136,6 @@ for (const path of routes) {
 }
 if (expectedAccountOrigin) assert(accountLinks > 0, "Configured account entry is missing from exported HTML");
 
-const catalog = JSON.parse(await readFile(resolve(root, "catalog/generated.json"), "utf8"));
 const example = catalog.components.find(item => item.id === "example-launch");
 const tagged = catalog.components.find(item => item.tags.length);
 const segment = value => value.toLowerCase().replace(/\.js\b/g, "-js").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");

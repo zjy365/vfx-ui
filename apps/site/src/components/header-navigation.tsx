@@ -71,7 +71,7 @@ export function HeaderNavigation() {
     </nav>
   );
 }
-export function MobileNavigation({ accountUrl = "" }: { accountUrl?: string }) {
+export function MobileNavigation({ signInHref = "" }: { signInHref?: string }) {
   const pathname = usePathname();
   const details = useRef<HTMLDetailsElement>(null);
   const summary = useRef<HTMLElement>(null);
@@ -150,9 +150,9 @@ export function MobileNavigation({ accountUrl = "" }: { accountUrl?: string }) {
             GitHub
             <ArrowUpRight size={14} aria-hidden="true" />
           </a>
-          {accountUrl && (
+          {signInHref && (
             <a
-              href={`${accountUrl}/sign-in?next=%2Fpurchases`}
+              href={signInHref}
               data-rybbit-event="sign_in_click"
             >
               Sign in

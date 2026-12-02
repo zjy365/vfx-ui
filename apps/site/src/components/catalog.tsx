@@ -92,7 +92,7 @@ function LivePreview({
           ? { style: { width: 520, height: 640 } }
           : {};
     frame.current?.contentWindow?.postMessage(
-      { type: "vfx:preview", scheme: "light", props },
+      { type: "vfx:preview", scheme: "dark", props },
       location.origin,
     );
   }, [item.category, item.id]);
@@ -141,7 +141,7 @@ function LivePreview({
       <iframe
         ref={frame}
         title={`${item.title} interactive preview`}
-        src={`/preview-runtime/index.html?component=${encodeURIComponent(item.id)}&scheme=light`}
+        src={`/preview-runtime/index.html?component=${encodeURIComponent(item.id)}&scheme=dark`}
         sandbox="allow-scripts allow-same-origin"
         onLoad={handshake}
         onError={onError}

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Download } from "lucide-react";
-import { accountUrl, product, templates } from "@/lib/catalog";
+import { accountUrl, product, proUrl, templates } from "@/lib/catalog";
 import { templateCover } from "./pro-storefront";
 import styles from "./pro-storefront.module.css";
 
@@ -73,7 +73,8 @@ export function ProProductSelector() {
         {accountUrl ? (
           <a
             className={styles.selectorCta}
-            href={`${accountUrl}/buy/${product.id}`}
+            href={proUrl(`/buy/${product.id}`, "templates-hero", selected.id)}
+            data-rybbit-event="pro_buy_click"
           >
             Get Pro Lifetime · ${product.price}
             <ArrowRight size={17} aria-hidden="true" />
@@ -99,15 +100,15 @@ export function ProProductSelector() {
         {accountUrl && (
           <a
             className={styles.selectorAccount}
-            href={`${accountUrl}/purchases`}
+            href={proUrl("/purchases", "templates-hero-purchases")}
           >
             <Download size={15} aria-hidden="true" />
             My purchases & downloads
           </a>
         )}
         <p className={styles.selectorNote}>
-          Source delivery is being prepared. Review your license before checkout
-          opens. Configure and host your own services.
+          Instant access to versioned project source in your account after
+          checkout. Configure and host your own services.
         </p>
       </div>
     </section>
